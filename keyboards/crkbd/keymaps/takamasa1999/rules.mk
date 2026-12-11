@@ -1,11 +1,5 @@
-VIA_ENABLE = no
-VIAL_ENABLE = no
+# Keyboard defaults (crkbd/rev4_1) already provide RGB Matrix and the
+# serial split, so only the differences are listed here.
 
-RGB_MATRIX_ENABLE = yes
-RGBLIGHT_ENABLE = no
-
+# No rotary encoders are installed
 ENCODER_ENABLE = no
-ENCODER_MAP_ENABLE = no
-
-SPLIT_KEYBOARD = yes
-SPLIT_TRANSPORT = serial

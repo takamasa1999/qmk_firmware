@@ -20,3 +20,9 @@
 // A tap-hold key pressed within this time after the previous
 // key settles as tap, which avoids misfires while typing. (ZMK: require-prior-idle-ms)
 #define FLOW_TAP_TERM 150
+
+// ============================================================
+// Split: send the input source / Caps Lock indicator state
+// from the USB side to the other half (see keymap.c).
+// ============================================================
+#define SPLIT_TRANSACTION_IDS_USER USER_SYNC_INDICATOR

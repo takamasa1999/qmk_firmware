@@ -22,7 +22,11 @@
 #define FLOW_TAP_TERM 150
 
 // ============================================================
-// Split: send the input source / Caps Lock indicator state
-// from the USB side to the other half (see keymap.c).
+// Split: send what the LEDs show from the USB side to the other
+// half (see keymap.c). Changing these changes what the halves
+// exchange, so both halves must be flashed.
 // ============================================================
+// The input source / Caps Lock indicator state
 #define SPLIT_TRANSACTION_IDS_USER USER_SYNC_INDICATOR
+// The active layer, to light that layer's keys on both halves
+#define SPLIT_LAYER_STATE_ENABLE

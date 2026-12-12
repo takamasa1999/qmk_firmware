@@ -117,12 +117,12 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 // LEDs: only the key that set the current state is lit
 // - English:   the LED under Eisu is blue
 // - Japanese:  the LED under Kana is red
-// - Caps Lock: the LED under the Caps key is yellow (English stays blue)
+// - Caps Lock: the LEDs under Eisu and Kana are yellow
+//   (Caps Lock is only turned on together with English, and Kana
+//   turns it off, so Caps Lock on always means English input)
 // The RGB effect itself is kept dark.
 // ============================================================
 // Matrix positions (row, col) from crkbd/rev4_1 info.json.
-#define CAPS_KEY_ROW 0 // EISU_CAPS, left top outer
-#define CAPS_KEY_COL 0
 #define EISU_KEY_ROW 3 // TO_EISU, left thumb outer
 #define EISU_KEY_COL 3
 #define KANA_KEY_ROW 7 // TO_KANA, right thumb outer
@@ -180,13 +180,13 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
         rgb_matrix_set_color(i, RGB_OFF);
     }
 
-    if (indicator.japanese) {
+    if (indicator.caps_lock) {
+        light_key(EISU_KEY_ROW, EISU_KEY_COL, (hsv_t){HSV_YELLOW}, led_min, led_max);
+        light_key(KANA_KEY_ROW, KANA_KEY_COL, (hsv_t){HSV_YELLOW}, led_min, led_max);
+    } else if (indicator.japanese) {
         light_key(KANA_KEY_ROW, KANA_KEY_COL, (hsv_t){HSV_RED}, led_min, led_max);
     } else {
         light_key(EISU_KEY_ROW, EISU_KEY_COL, (hsv_t){HSV_BLUE}, led_min, led_max);
-    }
-    if (indicator.caps_lock) {
-        light_key(CAPS_KEY_ROW, CAPS_KEY_COL, (hsv_t){HSV_YELLOW}, led_min, led_max);
     }
     return false;
 }

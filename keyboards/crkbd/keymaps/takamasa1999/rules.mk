@@ -3,3 +3,9 @@
 
 # No rotary encoders are installed
 ENCODER_ENABLE = no
+
+# Guess the host OS when plugged in, to set the mods (see keymap.c)
+OS_DETECTION_ENABLE = yes
+
+# Both bottom corners together: next host OS
+COMBO_ENABLE = yes

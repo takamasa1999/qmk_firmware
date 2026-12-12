@@ -30,3 +30,16 @@
 #define SPLIT_TRANSACTION_IDS_USER USER_SYNC_INDICATOR
 // The active layer, to light that layer's keys on both halves
 #define SPLIT_LAYER_STATE_ENABLE
+
+// ============================================================
+// LED brightness (RM_VALD / RM_VALU on the base layer's bottom
+// corners): steps of 10 up to the limit of 50, so 0 10 20 30 40 50.
+// ============================================================
+#define RGB_MATRIX_VAL_STEP 10
+
+// ============================================================
+// Combo: both bottom corners together switch the host OS. The
+// two pinkies rarely land within the default 50 ms, so allow 100.
+// Only the corner keys wait this long; no other key is delayed.
+// ============================================================
+#define COMBO_TERM 100

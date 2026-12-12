@@ -38,15 +38,19 @@ enum custom_keycodes {
 #define HM_L RALT_T(KC_L)
 #define HM_SCLN RCTL_T(KC_SCLN)
 
-// Number row mods on _NUM (same order as the home row mods)
-#define HM_1 LCTL_T(KC_1)
-#define HM_2 LALT_T(KC_2)
-#define HM_3 LGUI_T(KC_3)
-#define HM_4 LSFT_T(KC_4)
-#define HM_7 RSFT_T(KC_7)
-#define HM_8 RGUI_T(KC_8)
-#define HM_9 RALT_T(KC_9)
-#define HM_0 RCTL_T(KC_0)
+// The same home row mods on the _NUM and _SYM home rows
+#define HM_F1 LCTL_T(KC_F1)
+#define HM_F2 LALT_T(KC_F2)
+#define HM_F3 LGUI_T(KC_F3)
+#define HM_F4 LSFT_T(KC_F4)
+#define HM_F7 RSFT_T(KC_F7)
+#define HM_F8 RGUI_T(KC_F8)
+#define HM_F9 RALT_T(KC_F9)
+#define HM_F10 RCTL_T(KC_F10)
+#define HM_MINS RSFT_T(KC_MINS)
+#define HM_EQL RGUI_T(KC_EQL)
+#define HM_LBRC RALT_T(KC_LBRC)
+#define HM_RBRC RCTL_T(KC_RBRC)
 
 // Thumb layer-taps
 #define TH_TAB LT(_SYM, KC_TAB)
@@ -202,28 +206,37 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT_split_3x6_3_ex2(
         EISU_CAPS, KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_VOLU,    KC_BRIU, KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_DEL,
         ESC_EISU,  HM_A,    HM_S,    HM_D,    HM_F,    KC_G,    KC_VOLD,    KC_BRID, KC_H,    HM_J,    HM_K,    HM_L,    HM_SCLN, KC_QUOT,
-        XXXXXXX,   KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                         KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, XXXXXXX,
+        KC_LSFT,   KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                         KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_RSFT,
                                      TO_EISU, TH_TAB,  TH_SPC,                       TH_ENT,  TH_BSPC, TO_KANA
     ),
 
+    // Like the Corne default symbols:
+    // - top row:    the _NUM top row with Shift (~ ! @ # $ % ^ & * ( ))
+    // - middle row: - = [ ] \ on the right, with the home row mods
+    //               (the left hand has the mods alone)
+    // - bottom row: the same keys with Shift, under them (_ + { } |)
     [_SYM] = LAYOUT_split_3x6_3_ex2(
-        _______,   _______, _______, _______, _______, _______, _______,    _______, _______, _______, _______, _______, _______, _______,
-        _______,   KC_LCTL, KC_LALT, KC_LGUI, KC_LSFT, _______, _______,    _______, _______, KC_MINS, KC_EQL,  KC_LBRC, KC_RBRC, KC_BSLS,
-        _______,   _______, _______, _______, _______, _______,                      _______, _______, _______, _______, _______, _______,
+        KC_TILD,   KC_EXLM, KC_AT,   KC_HASH, KC_DLR,  KC_PERC, _______,    _______, KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN, XXXXXXX,
+        XXXXXXX,   KC_LCTL, KC_LALT, KC_LGUI, KC_LSFT, XXXXXXX, XXXXXXX,    _______, XXXXXXX, HM_MINS, HM_EQL,  HM_LBRC, HM_RBRC, KC_BSLS,
+        XXXXXXX,   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                      XXXXXXX, KC_UNDS, KC_PLUS, KC_LCBR, KC_RCBR, KC_PIPE,
                                      _______, _______, _______,                      _______, _______, _______
     ),
 
+    // Numbers in the US number row, F-keys under them (home row mods on
+    // the F-keys)
     [_NUM] = LAYOUT_split_3x6_3_ex2(
-        _______,   KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   _______,    _______, KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  _______,
-        KC_GRV,    HM_1,    HM_2,    HM_3,    HM_4,    KC_5,    _______,    _______, KC_6,    HM_7,    HM_8,    HM_9,    HM_0,    _______,
-        _______,   KC_F11,  KC_F12,  _______, _______, _______,                      _______, _______, _______, _______, _______, _______,
+        KC_GRV,    KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    _______,    _______, KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    XXXXXXX,
+        XXXXXXX,   HM_F1,   HM_F2,   HM_F3,   HM_F4,   KC_F5,   _______,    _______, KC_F6,   HM_F7,   HM_F8,   HM_F9,   HM_F10,  XXXXXXX,
+        XXXXXXX,   KC_F11,  KC_F12,  _______, _______, _______,                      _______, _______, _______, _______, _______, _______,
                                      _______, _______, _______,                      _______, XXXXXXX, XXXXXXX
     ),
 
-    // Media keys on the left top row also work on a 42-key Corne (no inner keys)
+    // Arrows in the inverted T of a US keyboard (I = up, J K L = left down
+    // right), Home / End beside up, PgUp over PgDn under the index finger.
+    // No mods on the arrows, so holding one repeats it.
     [_NAV] = LAYOUT_split_3x6_3_ex2(
-        _______,   KC_MUTE, KC_VOLD, KC_VOLU, KC_BRID, KC_BRIU, _______,    _______, KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______, _______,
-        _______,   KC_LCTL, KC_LALT, KC_LGUI, KC_LSFT, _______, _______,    _______, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, _______, _______,
+        _______,   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,    _______, KC_PGUP, KC_HOME, KC_UP,   KC_END,  _______, _______,
+        _______,   KC_LCTL, KC_LALT, KC_LGUI, KC_LSFT, _______, _______,    _______, KC_PGDN, KC_LEFT, KC_DOWN, KC_RGHT, _______, _______,
         _______,   _______, _______, _______, _______, _______,                      _______, _______, _______, _______, _______, _______,
                                      _______, _______, _______,                      _______, _______, _______
     ),

@@ -27,7 +27,10 @@ enum custom_keycodes {
 
 // ============================================================
 // Host OS
-// Detected when plugged in (OS_DETECTION_ENABLE in rules.mk).
+// Detected once, when plugged in (OS_DETECTION_ENABLE in rules.mk),
+// and then kept until the keyboard loses power: QMK guesses again each
+// time anything on the computer reads the keyboard's USB strings
+// (Chrome does when it starts), and the new guess can be wrong.
 // Pressing both bottom corners (RM_VALD + RM_VALU) moves to the
 // next one, for when the detection is wrong. Each change lights the
 // key of the OS's initial (M / I / W / L / A) for a moment.
@@ -120,7 +123,10 @@ static void caps_lock_off(void) {
 // Switch the mods to `os` and light its initial key. The Ctrl / GUI swap is
 // QMK's own (keymap_config), which home row mods go through too. It
 // is not saved: the OS is detected again at each plug-in.
+static bool host_os_set = false; // detected or chosen since power-up
+
 static void set_host_os(uint8_t os) {
+    host_os_set = true;
     clear_keyboard(); // nothing held may be released as the other mod
     memset(indicator.mod_keys, 0, sizeof(indicator.mod_keys));
     keymap_config.swap_lctl_lgui = uses_ctrl_shortcuts(os);
@@ -131,7 +137,11 @@ static void set_host_os(uint8_t os) {
 }
 
 // USB side only (the other half gets the OS through `indicator`).
+// Only the first sure answer counts; later guesses are ignored.
 bool process_detected_host_os_user(os_variant_t detected_os) {
+    if (host_os_set) {
+        return true;
+    }
     switch (detected_os) {
         case OS_MACOS:
             set_host_os(HOST_MAC);
